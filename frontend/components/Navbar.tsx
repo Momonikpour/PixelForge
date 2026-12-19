@@ -27,7 +27,7 @@ export function Navbar({
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-        <a href="#home" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+        <a href="/#home" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-blue-600 text-base font-extrabold text-white shadow-md shadow-violet-600/20">
             M
           </span>
@@ -37,19 +37,19 @@ export function Navbar({
         </a>
 
         <nav className="hidden items-center gap-7 text-sm opacity-80 md:flex">
-          <a href="#home" className="transition hover:opacity-100">
+          <a href="/#home" className="transition hover:opacity-100">
             Home
           </a>
-          <a href="#workspace" className="transition hover:opacity-100">
+          <a href="/#workspace" className="transition hover:opacity-100">
             Workspace
           </a>
-          <a href="#how-it-works" className="transition hover:opacity-100">
+          <a href="/#how-it-works" className="transition hover:opacity-100">
             How It Works
           </a>
-          <a href="#algorithms" className="transition hover:opacity-100">
+          <a href="/algorithms" className="transition hover:opacity-100">
             Algorithms
           </a>
-          <a href="#about" className="transition hover:opacity-100">
+          <a href="/#about" className="transition hover:opacity-100">
             About
           </a>
         </nav>

@@ -49,4 +49,8 @@ class ProcessingOptions(BaseModel):
     sharpen_strength: float = Field(0.0, ge=0, le=3)
     clahe_enabled: bool = False
     clahe_clip_limit: float = Field(2.0, ge=0.5, le=10)
+    brightness: float = Field(0.0, ge=-100.0, le=100.0)
+    contrast: float = Field(1.0, ge=0.5, le=2.0)
+    saturation: float = Field(1.0, ge=0.0, le=2.0)
+    gamma: float = Field(1.0, ge=0.4, le=2.5)
     output_format: OutputFormat = OutputFormat.png

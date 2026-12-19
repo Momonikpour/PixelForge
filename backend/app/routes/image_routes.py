@@ -8,6 +8,7 @@ from fastapi.responses import Response
 
 from app.schemas.image_schema import (Denoise, FitMode, Interpolation,
                                       OutputFormat, ProcessingOptions, Resolution)
+from app.algorithms.tone import compute_image_metrics
 from app.services.comparison_canvas import create_comparison_canvas
 from app.services.image_processor import process_image
 from app.services.resolution import ResolutionError
@@ -57,6 +58,10 @@ async def upscale(
     sharpen_strength: float = Form(0.0),
     clahe_enabled: bool = Form(False),
     clahe_clip_limit: float = Form(2.0),
+    brightness: float = Form(0.0),
+    contrast: float = Form(1.0),
+    saturation: float = Form(1.0),
+    gamma: float = Form(1.0),
     output_format: OutputFormat = Form(OutputFormat.png),
 ):
     try:
@@ -66,6 +71,7 @@ async def upscale(
             median_kernel=median_kernel, bilateral_diameter=bilateral_diameter,
             bilateral_sigma=bilateral_sigma, sharpen_strength=sharpen_strength,
             clahe_enabled=clahe_enabled, clahe_clip_limit=clahe_clip_limit,
+            brightness=brightness, contrast=contrast, saturation=saturation, gamma=gamma,
             output_format=output_format)
     except ValueError as err:
         raise HTTPException(422, f"Invalid settings: {err}")
@@ -87,6 +93,8 @@ async def upscale(
 
     out_h, out_w = result.image.shape[:2]
     orig_h, orig_w = original.shape[:2]
+    orig_metrics = compute_image_metrics(original)
+    out_metrics = compute_image_metrics(result.image)
     metadata = {
         "original_width": orig_w, "original_height": orig_h,
         "original_size_bytes": len(data), "original_format": header.format,
@@ -95,6 +103,8 @@ async def upscale(
         "interpolation": options.interpolation.value, "fit_mode": options.fit_mode.value,
         "filters": result.filters, "processing_ms": result.processing_ms,
         "scale_x": round(result.plan.scale_x, 4), "scale_y": round(result.plan.scale_y, 4),
+        "original_metrics": orig_metrics,
+        "output_metrics": out_metrics,
     }
     return Response(content=body, media_type=media_type,
                     headers={METADATA_HEADER: json.dumps(metadata)})

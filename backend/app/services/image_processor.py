@@ -9,6 +9,7 @@ from app.algorithms.contrast import apply_clahe
 from app.algorithms.denoising import bilateral_filter, median_filter
 from app.algorithms.interpolation import resize_image
 from app.algorithms.sharpening import unsharp_mask
+from app.algorithms.tone import adjust_tone
 from app.schemas.image_schema import Denoise, ProcessingOptions
 from app.services.resolution import ResizePlan, center_crop, plan_resize
 
@@ -50,6 +51,21 @@ def process_image(original: np.ndarray, options: ProcessingOptions) -> ProcessRe
     if options.clahe_enabled:
         image = apply_clahe(image, options.clahe_clip_limit)
         filters.append(f"clahe(clip={options.clahe_clip_limit:g})")
+
+    if (
+        options.brightness != 0.0
+        or options.contrast != 1.0
+        or options.saturation != 1.0
+        or options.gamma != 1.0
+    ):
+        image = adjust_tone(
+            image,
+            brightness=options.brightness,
+            contrast=options.contrast,
+            saturation=options.saturation,
+            gamma=options.gamma,
+        )
+        filters.append("tone")
 
     elapsed_ms = (time.perf_counter() - started) * 1000
     return ProcessResult(image, plan, filters, round(elapsed_ms, 2))

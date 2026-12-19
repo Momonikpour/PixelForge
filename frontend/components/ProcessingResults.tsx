@@ -61,6 +61,46 @@ export function ProcessingResults({ metadata }: ProcessingResultsProps) {
           </div>
         ))}
       </div>
+
+      {metadata.original_metrics && metadata.output_metrics && (
+        <div className="mt-5 grid grid-cols-1 gap-4 border-t border-zinc-800 pt-4 md:grid-cols-2">
+          <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-3.5">
+            <div className="mb-2 flex items-center justify-between text-xs">
+              <span className="font-semibold text-zinc-300">Original Luminance Histogram</span>
+              <span className="text-zinc-400">
+                Laplacian Sharpness: <strong className="text-white">{metadata.original_metrics.sharpness}</strong>
+              </span>
+            </div>
+            <div className="flex h-20 items-end gap-0.5">
+              {metadata.original_metrics.histogram.map((v, idx) => (
+                <div
+                  key={idx}
+                  className="flex-1 rounded-t bg-zinc-500/80"
+                  style={{ height: `${Math.max(4, v * 100)}%` }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-violet-500/30 bg-zinc-900/50 p-3.5">
+            <div className="mb-2 flex items-center justify-between text-xs">
+              <span className="font-semibold text-violet-300">Enhanced Luminance Histogram</span>
+              <span className="text-zinc-400">
+                Laplacian Sharpness: <strong className="text-violet-300">{metadata.output_metrics.sharpness}</strong>
+              </span>
+            </div>
+            <div className="flex h-20 items-end gap-0.5">
+              {metadata.output_metrics.histogram.map((v, idx) => (
+                <div
+                  key={idx}
+                  className="flex-1 rounded-t bg-violet-500/85"
+                  style={{ height: `${Math.max(4, v * 100)}%` }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

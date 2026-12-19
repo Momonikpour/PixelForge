@@ -110,10 +110,76 @@ export function EnhancementSettings({ settings, onChange }: EnhancementSettingsP
         )}
       </div>
 
+      <div className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-900/40 p-3.5">
+        <div className="text-sm font-semibold text-white">4. Color &amp; Tone Adjustments</div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <div className="mb-1 flex justify-between text-xs text-zinc-400">
+              <span>Brightness</span>
+              <span className="text-violet-400">{settings.brightness}</span>
+            </div>
+            <input
+              type="range"
+              min={-100}
+              max={100}
+              step={5}
+              value={settings.brightness}
+              onChange={(e) => onChange({ brightness: Number(e.target.value) })}
+              className="w-full accent-violet-500"
+            />
+          </div>
+          <div>
+            <div className="mb-1 flex justify-between text-xs text-zinc-400">
+              <span>Contrast</span>
+              <span className="text-violet-400">{settings.contrast.toFixed(2)}×</span>
+            </div>
+            <input
+              type="range"
+              min={0.5}
+              max={2.0}
+              step={0.05}
+              value={settings.contrast}
+              onChange={(e) => onChange({ contrast: Number(e.target.value) })}
+              className="w-full accent-violet-500"
+            />
+          </div>
+          <div>
+            <div className="mb-1 flex justify-between text-xs text-zinc-400">
+              <span>Saturation</span>
+              <span className="text-violet-400">{settings.saturation.toFixed(2)}×</span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={2.0}
+              step={0.05}
+              value={settings.saturation}
+              onChange={(e) => onChange({ saturation: Number(e.target.value) })}
+              className="w-full accent-violet-500"
+            />
+          </div>
+          <div>
+            <div className="mb-1 flex justify-between text-xs text-zinc-400">
+              <span>Gamma</span>
+              <span className="text-violet-400">{settings.gamma.toFixed(2)}</span>
+            </div>
+            <input
+              type="range"
+              min={0.4}
+              max={2.5}
+              step={0.05}
+              value={settings.gamma}
+              onChange={(e) => onChange({ gamma: Number(e.target.value) })}
+              className="w-full accent-violet-500"
+            />
+          </div>
+        </div>
+      </div>
+
       <div>
         <h3 className="mb-2 text-sm font-semibold text-white">Output Format</h3>
         <div className="grid grid-cols-3 gap-2">
-          {(["png", "jpg", "webp"] as OutputFormat[]).map((fmt) => (
+          {(["png", "jpeg", "webp"] as OutputFormat[]).map((fmt) => (
             <button
               key={fmt}
               type="button"
@@ -124,7 +190,7 @@ export function EnhancementSettings({ settings, onChange }: EnhancementSettingsP
                   : "border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-white"
               }`}
             >
-              {fmt}
+              {fmt === "jpeg" ? "JPG" : fmt}
             </button>
           ))}
         </div>

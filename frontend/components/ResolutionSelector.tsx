@@ -18,8 +18,8 @@ interface ResolutionSelectorProps {
 const PRESETS: { id: ResolutionPreset; label: string; desc: string }[] = [
   { id: "original", label: "Original", desc: "Keep size" },
   { id: "720p", label: "720p HD", desc: "1280 × 720" },
-  { id: "1080p", label: "Full HD", desc: "1920 × 1080" },
-  { id: "1440p", label: "QHD", desc: "2560 × 1440" },
+  { id: "fullhd", label: "Full HD", desc: "1920 × 1080" },
+  { id: "qhd", label: "QHD", desc: "2560 × 1440" },
   { id: "4k", label: "4K UHD", desc: "3840 × 2160" },
   { id: "custom", label: "Custom", desc: "Your size" },
 ];

@@ -1,15 +1,15 @@
 export type ResolutionPreset =
   | "original"
   | "720p"
-  | "1080p"
-  | "1440p"
+  | "fullhd"
+  | "qhd"
   | "4k"
   | "custom";
 
-export type FitMode = "fit" | "crop";
+export type FitMode = "fit" | "fill";
 export type InterpolationMethod = "nearest" | "bilinear" | "bicubic" | "lanczos";
 export type DenoiseMethod = "none" | "median" | "bilateral";
-export type OutputFormat = "png" | "jpg" | "webp";
+export type OutputFormat = "png" | "jpeg" | "webp";
 
 export interface ImageInfoResponse {
   width: number;
@@ -18,6 +18,11 @@ export interface ImageInfoResponse {
   format: string;
   file_size: number;
   pixel_count: number;
+}
+
+export interface ImageMetrics {
+  sharpness: number;
+  histogram: number[];
 }
 
 export interface ProcessingMetadata {
@@ -35,6 +40,8 @@ export interface ProcessingMetadata {
   processing_ms: number;
   scale_x: number;
   scale_y: number;
+  original_metrics?: ImageMetrics;
+  output_metrics?: ImageMetrics;
 }
 
 export interface ProcessingSettings {
@@ -50,6 +57,10 @@ export interface ProcessingSettings {
   sharpenStrength: number;
   claheEnabled: boolean;
   claheClipLimit: number;
+  brightness: number;
+  contrast: number;
+  saturation: number;
+  gamma: number;
   outputFormat: OutputFormat;
 }
 
@@ -83,8 +94,25 @@ function buildSettingsFormData(file: File, settings: ProcessingSettings): FormDa
   form.append("sharpen_strength", String(settings.sharpenStrength));
   form.append("clahe_enabled", String(settings.claheEnabled));
   form.append("clahe_clip_limit", String(settings.claheClipLimit));
+  form.append("brightness", String(settings.brightness));
+  form.append("contrast", String(settings.contrast));
+  form.append("saturation", String(settings.saturation));
+  form.append("gamma", String(settings.gamma));
   form.append("output_format", settings.outputFormat);
   return form;
+}
+
+async function readError(res: Response, fallback: string): Promise<string> {
+  try {
+    const err = await res.json();
+    if (typeof err.detail === "string") return err.detail;
+    if (Array.isArray(err.detail)) {
+      return err.detail.map((e: { msg?: string }) => e.msg || JSON.stringify(e)).join("; ");
+    }
+    return fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 export async function fetchImageInfo(file: File): Promise<ImageInfoResponse> {
@@ -92,8 +120,7 @@ export async function fetchImageInfo(file: File): Promise<ImageInfoResponse> {
   form.append("file", file);
   const res = await fetch(`${API_BASE}/api/image/info`, { method: "POST", body: form });
   if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: "Failed to inspect image." }));
-    throw new Error(err.detail || "Failed to inspect image.");
+    throw new Error(await readError(res, "Failed to inspect image."));
   }
   return res.json();
 }
@@ -105,8 +132,7 @@ export async function upscaleImage(
   const form = buildSettingsFormData(file, settings);
   const res = await fetch(`${API_BASE}/api/image/upscale`, { method: "POST", body: form });
   if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: "Upscaling failed." }));
-    throw new Error(err.detail || "Upscaling failed.");
+    throw new Error(await readError(res, "Upscaling failed."));
   }
   const metaHeader = res.headers.get("X-PixelForge-Metadata");
   if (!metaHeader) {

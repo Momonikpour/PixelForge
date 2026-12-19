@@ -35,6 +35,10 @@ const DEFAULT_SETTINGS: ProcessingSettings = {
   sharpenStrength: 1.5,
   claheEnabled: true,
   claheClipLimit: 1.5,
+  brightness: 0,
+  contrast: 1.0,
+  saturation: 1.0,
+  gamma: 1.0,
   outputFormat: "png",
 };
 
@@ -276,10 +280,14 @@ export default function HomePage() {
               { title: "Bicubic", desc: "Cubic polynomial over 4×4 neighborhood. Balanced sharpness for photos." },
               { title: "Lanczos4", desc: "Sinc-windowed 8×8 kernel. Crisp edges, may show slight ringing." },
             ].map((a) => (
-              <div key={a.title} className="rounded-xl border border-zinc-800 bg-[#16161d] p-4">
+              <a
+                key={a.title}
+                href="/algorithms"
+                className="block rounded-xl border border-zinc-800 bg-[#16161d] p-4 transition hover:border-violet-500"
+              >
                 <h3 className="text-sm font-semibold text-white">{a.title}</h3>
                 <p className="mt-1.5 text-xs text-zinc-400">{a.desc}</p>
-              </div>
+              </a>
             ))}
           </div>
         </section>
