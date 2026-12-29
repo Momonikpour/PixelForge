@@ -49,6 +49,9 @@ export function Navbar({
           <a href="/algorithms" className="transition hover:opacity-100">
             Algorithms
           </a>
+          <a href="/mercek" className="font-semibold text-violet-400 transition hover:opacity-100">
+            Mercek
+          </a>
           <a href="/#about" className="transition hover:opacity-100">
             About
           </a>
